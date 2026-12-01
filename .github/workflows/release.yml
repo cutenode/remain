@@ -48,13 +48,13 @@ jobs:
     permissions: {} # uppt/pr does everything with the app token below
     steps:
       - id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.CI_APP_CLIENT_ID }}
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
           permission-contents: write # push the release/vX.Y.Z branch and delete superseded ones
           permission-pull-requests: write # open and update the release PR, close superseded ones
-      - uses: danielroe/uppt/pr@6c1a9b480b0f02a3f535dedaf1a113f590aa56f2 # v0.6.12
+      - uses: danielroe/uppt/pr@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
         with:
           token: ${{ steps.app-token.outputs.token }}
           prerelease: ${{ inputs.prerelease }}
@@ -76,6 +76,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: danielroe/uppt/release@6c1a9b480b0f02a3f535dedaf1a113f590aa56f2 # v0.6.12
+      - uses: danielroe/uppt/release@2c9a289359311b9661cc99886a71121209b89d17 # v0.6.14
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
